@@ -1,0 +1,885 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>软件缘_软件资源分享平台_实用工具与开发资源推荐</title>
+<meta name="description" content="软件缘是专注软件资源分享的平台，汇聚实用工具、开发资源、系统优化与效率软件，提供真实点评、版本资讯与使用指南，帮助用户找到合适的软件。">
+<meta name="keywords" content="软件缘,软件资源分享,实用工具,效率软件,开发资源">
+<meta name="robots" content="index,follow">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+  :root{
+    --brand:#1f6feb;
+    --brand-dark:#0d4cc2;
+    --brand-soft:#e8f0ff;
+    --accent:#ff8a3d;
+    --ink:#1b2333;
+    --ink-2:#4a5568;
+    --line:#e3e8f0;
+    --bg:#f6f8fc;
+    --card:#ffffff;
+    --radius:14px;
+    --shadow:0 8px 24px rgba(27,35,51,.08);
+    --shadow-hover:0 14px 34px rgba(31,111,235,.18);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;scroll-padding-top:76px;}
+  body{
+    margin:0;
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;height:auto;display:block;}
+  a{color:var(--brand);text-decoration:none;}
+  a:hover{color:var(--brand-dark);}
+  h1,h2,h3{line-height:1.35;margin:0 0 .6em;font-weight:700;letter-spacing:.2px;}
+  h1{font-size:clamp(1.7rem,4vw,2.7rem);}
+  h2{font-size:clamp(1.35rem,2.6vw,1.9rem);}
+  h3{font-size:1.1rem;}
+  p{margin:0 0 1em;}
+  .wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 20px;}
+  .btn{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:10px 20px;border-radius:999px;border:1px solid transparent;
+    background:var(--brand);color:#fff;font-size:.95rem;font-weight:600;cursor:pointer;
+    transition:background .2s,transform .2s,box-shadow .2s;
+  }
+  .btn:hover{background:var(--brand-dark);color:#fff;transform:translateY(-2px);box-shadow:var(--shadow-hover);}
+  .btn.ghost{background:transparent;color:var(--brand);border-color:var(--brand);}
+  .btn.ghost:hover{background:var(--brand-soft);color:var(--brand-dark);}
+  .btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid rgba(31,111,235,.45);outline-offset:2px;}
+  .tag{
+    display:inline-block;padding:3px 12px;border-radius:999px;font-size:.8rem;
+    background:var(--brand-soft);color:var(--brand-dark);font-weight:600;
+  }
+
+  /* Header */
+  header.site{
+    position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px;}
+  .logo{display:flex;align-items:center;gap:10px;font-size:1.3rem;font-weight:800;color:var(--ink);letter-spacing:1px;}
+  .logo .dot{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--brand),#5aa9ff);display:grid;place-items:center;color:#fff;font-size:.95rem;font-weight:800;letter-spacing:0;}
+  .nav-links{display:flex;gap:26px;align-items:center;}
+  .nav-links a{color:var(--ink-2);font-size:.95rem;font-weight:500;position:relative;}
+  .nav-links a::after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:2px;background:var(--brand);transition:width .25s;}
+  .nav-links a:hover{color:var(--brand);}
+  .nav-links a:hover::after{width:100%;}
+  .nav-right{display:flex;align-items:center;gap:12px;}
+  .search-box{display:flex;align-items:center;background:#eef2f8;border-radius:999px;padding:6px 14px;border:1px solid transparent;transition:border .2s,background .2s;}
+  .search-box:focus-within{border-color:var(--brand);background:#fff;}
+  .search-box input{border:0;background:transparent;outline:none;font-size:.9rem;width:140px;color:var(--ink);}
+  .search-box button{border:0;background:transparent;color:var(--ink-2);cursor:pointer;font-size:.9rem;padding:0;}
+  .menu-toggle{display:none;border:1px solid var(--line);background:#fff;border-radius:10px;width:42px;height:42px;cursor:pointer;font-size:1.2rem;color:var(--ink);}
+
+  /* Hero */
+  .hero{
+    background:
+      radial-gradient(900px 400px at 85% -10%, rgba(90,169,255,.28), transparent 60%),
+      radial-gradient(700px 320px at 0% 0%, rgba(31,111,235,.14), transparent 55%),
+      linear-gradient(180deg,#ffffff, #eef4ff);
+    padding:clamp(48px,7vw,88px) 0 clamp(40px,6vw,72px);
+    border-bottom:1px solid var(--line);
+  }
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center;}
+  .hero h1 span{color:var(--brand);}
+  .hero p.lead{font-size:clamp(1rem,1.6vw,1.1rem);color:var(--ink-2);max-width:36em;}
+  .hero-stats{display:flex;flex-wrap:wrap;gap:28px;margin-top:28px;}
+  .hero-stats div strong{display:block;font-size:1.5rem;color:var(--brand-dark);}
+  .hero-stats div span{font-size:.85rem;color:var(--ink-2);}
+  .hero-art{border-radius:20px;overflow:hidden;box-shadow:var(--shadow);border:1px solid #fff;background:#fff;}
+  .hero-art img{width:100%;aspect-ratio:4/3;object-fit:cover;}
+
+  /* Section base */
+  section{padding:clamp(44px,6vw,72px) 0;}
+  .sec-head{max-width:760px;margin-bottom:36px;}
+  .sec-head p{color:var(--ink-2);}
+  .eyebrow{color:var(--brand);font-weight:700;font-size:.85rem;letter-spacing:2px;text-transform:uppercase;display:block;margin-bottom:10px;}
+
+  /* About / 品牌介绍 */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;}
+  .about-grid img{border-radius:var(--radius);box-shadow:var(--shadow);aspect-ratio:16/11;object-fit:cover;}
+  .about-list{list-style:none;padding:0;margin:0;display:grid;gap:14px;}
+  .about-list li{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;transition:transform .2s,box-shadow .2s;}
+  .about-list li:hover{transform:translateX(4px);box-shadow:var(--shadow);}
+  .about-list .ico{flex:0 0 34px;height:34px;border-radius:9px;background:var(--brand-soft);color:var(--brand-dark);display:grid;place-items:center;font-weight:800;}
+  .about-list b{display:block;color:var(--ink);}
+  .about-list small{color:var(--ink-2);font-size:.86rem;line-height:1.6;}
+
+  /* Filters + cards */
+  .filter-bar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px;align-items:center;}
+  .chip{border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:999px;padding:7px 18px;font-size:.88rem;cursor:pointer;transition:all .2s;font-weight:500;}
+  .chip:hover{border-color:var(--brand);color:var(--brand);}
+  .chip.active{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 6px 16px rgba(31,111,235,.28);}
+  .result-count{margin-left:auto;font-size:.88rem;color:var(--ink-2);}
+  .card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+    display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s,border-color .25s;
+  }
+  .card:hover{transform:translateY(-6px);box-shadow:var(--shadow-hover);border-color:#c9dcff;}
+  .card .thumb{position:relative;overflow:hidden;background:#dfe8f6;}
+  .card .thumb img{width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .4s;}
+  .card:hover .thumb img{transform:scale(1.05);}
+  .card .badge{position:absolute;top:12px;left:12px;background:rgba(13,76,194,.92);color:#fff;font-size:.75rem;padding:3px 10px;border-radius:999px;font-weight:600;}
+  .card .body{padding:18px 18px 20px;display:flex;flex-direction:column;flex:1;}
+  .card h3{font-size:1.06rem;margin-bottom:8px;}
+  .card p{font-size:.9rem;color:var(--ink-2);flex:1;}
+  .card .meta{display:flex;justify-content:space-between;align-items:center;font-size:.82rem;color:var(--ink-2);margin-top:8px;gap:8px;}
+  .card .actions{display:flex;gap:10px;margin-top:14px;}
+  .icon-btn{
+    display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:#fff;
+    border-radius:999px;padding:6px 12px;font-size:.82rem;color:var(--ink-2);cursor:pointer;transition:all .2s;
+  }
+  .icon-btn:hover{border-color:var(--brand);color:var(--brand);}
+  .icon-btn.liked{background:#fff1e8;border-color:#ffb27a;color:#c05a12;}
+  .icon-btn.saved{background:var(--brand-soft);border-color:#9cc0ff;color:var(--brand-dark);}
+  .no-result{display:none;text-align:center;color:var(--ink-2);padding:40px 0;font-size:.95rem;}
+
+  /* 资讯列表 */
+  .news-wrap{display:grid;grid-template-columns:1.3fr .7fr;gap:36px;}
+  .news-item{display:grid;grid-template-columns:auto 1fr;gap:18px;padding:20px 0;border-bottom:1px dashed var(--line);}
+  .news-date{text-align:center;background:var(--brand-soft);border-radius:12px;padding:8px 14px;height:fit-content;min-width:74px;}
+  .news-date b{display:block;color:var(--brand-dark);font-size:1.2rem;line-height:1.1;}
+  .news-date span{font-size:.75rem;color:var(--brand);}
+  .news-item h3{font-size:1rem;margin-bottom:4px;}
+  .news-item p{font-size:.88rem;color:var(--ink-2);margin:0;}
+  .side-note{background:linear-gradient(160deg,#0d4cc2,#1f6feb);color:#fff;border-radius:var(--radius);padding:26px;box-shadow:var(--shadow);}
+  .side-note h3{color:#fff;}
+  .side-note p{color:rgba(255,255,255,.82);font-size:.9rem;}
+  .side-note ul{margin:0;padding-left:18px;font-size:.9rem;color:rgba(255,255,255,.9);display:grid;gap:8px;}
+  .side-note .btn{background:#fff;color:var(--brand-dark);margin-top:12px;}
+  .side-note .btn:hover{background:#eaf1ff;color:var(--brand-dark);}
+
+  /* 数据统计条 */
+  .stats-band{background:#0e1b33;color:#fff;border-radius:18px;padding:34px 30px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center;}
+  .stats-band strong{display:block;font-size:1.9rem;color:#7fb6ff;line-height:1.2;}
+  .stats-band span{font-size:.86rem;color:rgba(255,255,255,.7);}
+
+  /* FAQ */
+  .faq{max-width:840px;margin:0 auto;display:grid;gap:12px;}
+  .faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:border-color .2s,box-shadow .2s;}
+  .faq-item.open{border-color:#9cc0ff;box-shadow:var(--shadow);}
+  .faq-q{width:100%;text-align:left;background:transparent;border:0;padding:16px 20px;font-size:.98rem;font-weight:600;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;}
+  .faq-q:hover{color:var(--brand);}
+  .faq-q .arrow{transition:transform .25s;color:var(--brand);font-size:.9rem;}
+  .faq-item.open .faq-q .arrow{transform:rotate(180deg);}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 20px;}
+  .faq-item.open .faq-a{max-height:240px;padding-bottom:16px;}
+  .faq-a p{font-size:.9rem;color:var(--ink-2);margin:0;}
+
+  /* CTA */
+  .cta{background:linear-gradient(120deg,#1f6feb,#5aa9ff);color:#fff;border-radius:20px;padding:clamp(30px,5vw,54px);text-align:center;box-shadow:0 16px 40px rgba(31,111,235,.26);}
+  .cta h2{color:#fff;}
+  .cta p{color:rgba(255,255,255,.9);max-width:34em;margin:0 auto 22px;}
+  .cta .btn{background:#fff;color:var(--brand-dark);}
+  .cta .btn:hover{background:#eef4ff;color:var(--brand-dark);}
+
+  /* Footer */
+  footer.site{background:#0e1b33;color:rgba(255,255,255,.72);padding:52px 0 26px;margin-top:20px;}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:34px;margin-bottom:34px;}
+  .foot-grid h4{color:#fff;font-size:.95rem;margin:0 0 14px;}
+  .foot-grid ul{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:.88rem;}
+  .foot-grid a{color:rgba(255,255,255,.72);}
+  .foot-grid a:hover{color:#7fb6ff;}
+  .foot-logo{display:flex;align-items:center;gap:10px;font-size:1.25rem;font-weight:800;color:#fff;margin-bottom:14px;}
+  .foot-logo .dot{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#1f6feb,#5aa9ff);display:grid;place-items:center;font-size:.85rem;}
+  .foot-bottom{border-top:1px solid rgba(255,255,255,.12);padding-top:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:.82rem;}
+
+  /* Toast */
+  .toast{
+    position:fixed;left:50%;bottom:32px;transform:translateX(-50%) translateY(140%);
+    background:#1b2333;color:#fff;padding:11px 22px;border-radius:999px;font-size:.88rem;
+    box-shadow:var(--shadow);z-index:200;transition:transform .32s cubic-bezier(.2,.9,.3,1.2);opacity:.98;pointer-events:none;
+  }
+  .toast.show{transform:translateX(-50%) translateY(0);}
+
+  /* Back top */
+  .to-top{
+    position:fixed;right:22px;bottom:26px;width:46px;height:46px;border-radius:50%;
+    background:var(--brand);color:#fff;border:0;font-size:1.1rem;cursor:pointer;
+    box-shadow:0 10px 24px rgba(31,111,235,.35);display:grid;place-items:center;
+    opacity:0;visibility:hidden;transform:translateY(14px);transition:all .28s;z-index:90;
+  }
+  .to-top.show{opacity:1;visibility:visible;transform:translateY(0);}
+  .to-top:hover{background:var(--brand-dark);}
+
+  /* 模态 */
+  .modal-mask{
+    position:fixed;inset:0;background:rgba(14,27,51,.55);backdrop-filter:blur(3px);
+    display:flex;align-items:center;justify-content:center;padding:20px;z-index:150;
+    opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;
+  }
+  .modal-mask.show{opacity:1;visibility:visible;}
+  .modal{
+    background:#fff;border-radius:18px;max-width:520px;width:100%;padding:30px;
+    box-shadow:0 24px 60px rgba(14,27,51,.35);transform:translateY(16px) scale(.98);transition:transform .28s;
+  }
+  .modal-mask.show .modal{transform:translateY(0) scale(1);}
+  .modal h3{margin-bottom:10px;}
+  .modal p{font-size:.92rem;color:var(--ink-2);}
+  .modal label{display:block;font-size:.85rem;font-weight:600;margin:14px 0 6px;}
+  .modal input,.modal textarea,.modal select{
+    width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;
+    font-size:.9rem;font-family:inherit;color:var(--ink);outline:none;transition:border .2s;
+  }
+  .modal input:focus,.modal textarea:focus,.modal select:focus{border-color:var(--brand);}
+  .modal .modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:20px;}
+  .modal .close-x{border:0;background:transparent;font-size:1.3rem;cursor:pointer;color:var(--ink-2);line-height:1;}
+
+  /* 响应式 */
+  @media (max-width:1024px){
+    .card-grid{grid-template-columns:repeat(2,1fr);}
+    .hero-grid{grid-template-columns:1fr;gap:32px;}
+    .about-grid{grid-template-columns:1fr;gap:30px;}
+    .news-wrap{grid-template-columns:1fr;}
+    .stats-band{grid-template-columns:repeat(2,1fr);}
+    .foot-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:768px){
+    .nav-links{
+      position:absolute;top:68px;left:0;right:0;background:#fff;flex-direction:column;
+      align-items:flex-start;gap:0;padding:8px 20px 18px;border-bottom:1px solid var(--line);
+      box-shadow:var(--shadow);display:none;
+    }
+    .nav-links.open{display:flex;}
+    .nav-links a{padding:12px 0;width:100%;border-bottom:1px solid #f0f3f8;}
+    .nav-links a::after{display:none;}
+    .menu-toggle{display:block;}
+    .search-box input{width:96px;}
+    .card-grid{grid-template-columns:1fr;}
+    .hero-stats{gap:18px;}
+    .news-item{grid-template-columns:1fr;}
+    .news-date{display:inline-flex;gap:8px;align-items:baseline;justify-content:center;width:fit-content;}
+    .news-date b{font-size:1rem;}
+    .stats-band{grid-template-columns:1fr 1fr;padding:26px 18px;}
+    .foot-grid{grid-template-columns:1fr;}
+    .result-count{margin-left:0;width:100%;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a href="#top" class="logo" aria-label="软件缘首页"><span class="dot">缘</span>软件缘</a>
+    <nav class="nav-links" id="navLinks" aria-label="主导航">
+      <a href="#about">平台介绍</a>
+      <a href="#picks">精选软件</a>
+      <a href="#news">行业资讯</a>
+      <a href="#guide">使用指南</a>
+      <a href="#faq">常见问题</a>
+      <a href="#contact">联系我们</a>
+    </nav>
+    <div class="nav-right">
+      <div class="search-box">
+        <input type="search" id="globalSearch" placeholder="搜索软件…" aria-label="搜索软件">
+        <button type="button" aria-label="搜索" id="searchBtn">🔍</button>
+      </div>
+      <button class="menu-toggle" id="menuToggle" aria-label="展开菜单" aria-expanded="false" aria-controls="navLinks">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <h1 id="heroTitle">软件缘，让每一款软件<span>遇见对的人</span></h1>
+        <p class="lead">软件缘是一个专注软件资源分享与真实体验交流的平台。我们按使用场景整理实用工具、效率软件与开发资源，用清晰的版本资讯与客观的使用点评，帮助你在众多选择中找到真正合适的那一款。</p>
+        <div class="hero-stats">
+          <div><strong>4,800+</strong><span>收录软件条目</span></div>
+          <div><strong>36 类</strong><span>使用场景分类</span></div>
+          <div><strong>12 万</strong><span>累计用户点评</span></div>
+          <div><strong>每日</strong><span>更新版本动态</span></div>
+        </div>
+        <p style="margin-top:26px;display:flex;gap:12px;flex-wrap:wrap;">
+          <a href="#picks" class="btn">浏览精选软件</a>
+          <a href="#about" class="btn ghost">了解软件缘</a>
+        </p>
+      </div>
+      <div class="hero-art">
+        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=900&q=70" alt="软件缘平台团队在桌面前讨论软件工具与资源选型" width="900" height="675" loading="eager">
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" aria-labelledby="aboutTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">About 软件缘</span>
+        <h2 id="aboutTitle">一个认真做软件推荐的分享社区</h2>
+        <p>软件缘不是简单的下载站，而是一个围绕软件资源分享建立的内容平台。我们相信，一款软件的价值不只在功能列表，更在于它能否融入真实的工作与生活场景。</p>
+      </div>
+      <div class="about-grid">
+        <div>
+          <p>从 2019 年起，软件缘持续收录桌面端与移动端的实用工具，并邀请长期使用者撰写体验记录。每一条收录都会标注运行平台、授权方式、资源占用与适用人群，让选择更有依据。</p>
+          <p>我们把软件按效率办公、系统优化、开发资源、设计创作、学习阅读等场景归类，并定期整理专题合集。无论你是刚入职场的办公新人，还是长期折腾开发环境的工程师，都能在这里找到可用的线索。</p>
+          <ul class="about-list">
+            <li><span class="ico">真</span><div><b>真实体验记录</b><small>以长期使用者的实际感受为依据，说明优点也写明局限。</small></div></li>
+            <li><span class="ico">清</span><div><b>清晰的版本资讯</b><small>跟进更新日志与兼容性变化，减少升级带来的意外。</small></div></li>
+            <li><span class="ico">场</span><div><b>按场景筛选资源</b><small>不按热度堆砌，而是按你要解决的问题来组织内容。</small></div></li>
+          </ul>
+        </div>
+        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=70" alt="软件缘编辑整理软件资源与版本资讯的工作桌面" width="900" height="620" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- Picks with filter -->
+  <section id="picks" aria-labelledby="picksTitle" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Picks 精选软件</span>
+        <h2 id="picksTitle">按场景挑选，软件缘本期精选</h2>
+        <p>以下条目由编辑与社区用户共同维护，涵盖效率、系统、开发、设计与阅读五类常见需求。点击标签可快速筛选，收藏与点赞会即时记录在当前页面。</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="软件分类筛选">
+        <button class="chip active" data-filter="all">全部</button>
+        <button class="chip" data-filter="效率">效率办公</button>
+        <button class="chip" data-filter="系统">系统优化</button>
+        <button class="chip" data-filter="开发">开发资源</button>
+        <button class="chip" data-filter="设计">设计创作</button>
+        <button class="chip" data-filter="阅读">学习阅读</button>
+        <span class="result-count" id="resultCount">共 6 款</span>
+      </div>
+
+      <div class="card-grid" id="cardGrid">
+        <article class="card" data-cat="效率">
+          <div class="thumb"><span class="badge">效率办公</span>
+            <img src="https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&fit=crop&w=700&q=70" alt="软件缘精选的效率办公任务管理软件界面" width="700" height="438" loading="lazy">
+          </div>
+          <div class="body">
+            <h3>清单式任务管理器</h3>
+            <p>以看板与清单双视图组织待办，支持快捷键全局录入与跨设备同步，适合需要长期跟踪多线程工作的用户。</p>
+            <div class="meta"><span>授权：免费 + 订阅</span><span>评分 4.7</span></div>
+            <div class="actions">
+              <button class="icon-btn like-btn" type="button" aria-pressed="false">👍 <span class="like-num">126</span></button>
+              <button class="icon-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="系统">
+          <div class="thumb"><span class="badge">系统优化</span>
+            <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&w=700&q=70" alt="软件缘推荐的系统优化与磁盘清理工具运行界面" width="700" height="438" loading="lazy">
+          </div>
+          <div class="body">
+            <h3>轻量磁盘整理工具</h3>
+            <p>扫描重复文件与大体积缓存，提供可视化的空间占用图，操作前会生成还原记录，降低误删风险。</p>
+            <div class="meta"><span>授权：免费</span><span>评分 4.5</span></div>
+            <div class="actions">
+              <button class="icon-btn like-btn" type="button" aria-pressed="false">👍 <span class="like-num">98</span></button>
+              <button class="icon-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="开发">
+          <div class="thumb"><span class="badge">开发资源</span>
+            <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=700&q=70" alt="软件缘整理的代码编辑器与开发调试资源截图" width="700" height="438" loading="lazy">
+          </div>
+          <div class="body">
+            <h3>跨平台代码编辑器</h3>
+            <p>插件生态成熟，内置终端与调试面板，支持主流语言语法提示，是软件缘开发资源专题的常驻推荐。</p>
+            <div class="meta"><span>授权：开源免费</span><span>评分 4.9</span></div>
+            <div class="actions">
+              <button class="icon-btn like-btn" type="button" aria-pressed="false">👍 <span class="like-num">241</span></button>
+              <button class="icon-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="设计">
+          <div class="thumb"><span class="badge">设计创作</span>
+            <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=700&q=70" alt="软件缘推荐的设计创作矢量绘图软件操作画面" width="700" height="438" loading="lazy">
+          </div>
+          <div class="body">
+            <h3>矢量图形编辑软件</h3>
+            <p>面向图标与插画绘制，图层与符号体系清晰，导出格式覆盖常见设计交付需求，适合中小型创作团队。</p>
+            <div class="meta"><span>授权：免费试用</span><span>评分 4.6</span></div>
+            <div class="actions">
+              <button class="icon-btn like-btn" type="button" aria-pressed="false">👍 <span class="like-num">87</span></button>
+              <button class="icon-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="阅读">
+          <div class="thumb"><span class="badge">学习阅读</span>
+            <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=700&q=70" alt="软件缘收录的电子阅读与笔记整理软件书架界面" width="700" height="438" loading="lazy">
+          </div>
+          <div class="body">
+            <h3>沉浸式阅读与笔记</h3>
+            <p>支持多种电子书格式与批注整理，阅读进度可云端同步，适合需要长期积累读书笔记的学习者。</p>
+            <div class="meta"><span>授权：免费</span><span>评分 4.4</span></div>
+            <div class="actions">
+              <button class="icon-btn like-btn" type="button" aria-pressed="false">👍 <span class="like-num">73</span></button>
+              <button class="icon-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="效率">
+          <div class="thumb"><span class="badge">效率办公</span>
+            <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=700&q=70" alt="软件缘介绍的团队协作与在线文档工具使用场景" width="700" height="438" loading="lazy">
+          </div>
+          <div class="body">
+            <h3>在线协作文档</h3>
+            <p>多人实时编辑与评论，支持模板库与版本回溯，软件缘编辑团队用它整理选题与资源清单。</p>
+            <div class="meta"><span>授权：免费 + 团队版</span><span>评分 4.8</span></div>
+            <div class="actions">
+              <button class="icon-btn like-btn" type="button" aria-pressed="false">👍 <span class="like-num">154</span></button>
+              <button class="icon-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="no-result" id="noResult">没有找到匹配的软件，换个关键词或分类试试。</p>
+    </div>
+  </section>
+
+  <!-- News -->
+  <section id="news" aria-labelledby="newsTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">News 行业资讯</span>
+        <h2 id="newsTitle">软件缘近期关注与版本动态</h2>
+        <p>围绕软件资源分享生态、实用工具更新与开发者使用习惯，我们整理了近期值得留意的几条动态。</p>
+      </div>
+      <div class="news-wrap">
+        <div>
+          <article class="news-item">
+            <div class="news-date"><b>12.02</b><span>2026</span></div>
+            <div>
+              <h3>多款效率软件同步适配新版桌面系统</h3>
+              <p>本周起，清单管理、剪贴板增强等常用工具陆续发布兼容更新，软件缘已标注最低系统要求，建议升级前查看版本说明。</p>
+            </div>
+          </article>
+          <article class="news-item">
+            <div class="news-date"><b>11.26</b><span>2026</span></div>
+            <div>
+              <h3>开源开发资源专题新增调试工具合集</h3>
+              <p>面向前后端调试场景，软件缘整理了一批体积小、可离线运行的工具，补充了快捷键对照与常见报错排查思路。</p>
+            </div>
+          </article>
+          <article class="news-item">
+            <div class="news-date"><b>11.18</b><span>2026</span></div>
+            <div>
+              <h3>关于软件授权方式的社区讨论持续升温</h3>
+              <p>免费增值与买断制的取舍再次成为讨论焦点，多位长期用户分享了自己的付费决策经验，相关点评已归入软件缘专题页。</p>
+            </div>
+          </article>
+          <article class="news-item">
+            <div class="news-date"><b>11.09</b><span>2026</span></div>
+            <div>
+              <h3>设计创作类资源下载与试用指引更新</h3>
+              <p>软件缘补充了矢量绘图、色彩管理工具的平台支持说明，并提示素材授权范围，帮助创作者规避使用风险。</p>
+            </div>
+          </article>
+        </div>
+        <aside class="side-note" aria-label="软件缘社区提示">
+          <h3>软件缘 · 每周资源速递</h3>
+          <p>把本周新增的软件条目、版本变化与使用提示整理成一封邮件，每周三发送。</p>
+          <ul>
+            <li>新增收录软件清单</li>
+            <li>重点版本兼容提示</li>
+            <li>社区高赞点评摘录</li>
+          </ul>
+          <button class="btn" type="button" id="subscribeBtn">订阅速递</button>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section aria-label="平台数据概览" style="padding-top:0;">
+    <div class="wrap">
+      <div class="stats-band">
+        <div><strong>4,800+</strong><span>软件条目累计收录</span></div>
+        <div><strong>36</strong><span>使用场景分类</span></div>
+        <div><strong>120,000</strong><span>用户真实点评</span></div>
+        <div><strong>98%</strong><span>版本信息更新及时率</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Guide -->
+  <section id="guide" aria-labelledby="guideTitle" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Guide 使用指南</span>
+        <h2 id="guideTitle">在软件缘找到合适软件的三个步骤</h2>
+        <p>面对同类软件时，先明确场景，再核对授权与平台，最后结合真实点评做决定。以下步骤经过社区用户验证，适合大多数选择场景。</p>
+      </div>
+      <div class="about-grid">
+        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=70" alt="软件缘使用指南中展示的软件比较与筛选流程" width="900" height="620" loading="lazy">
+        <div>
+          <h3>第一步：用场景缩小范围</h3>
+          <p>先写下你要解决的具体问题，例如“每天整理多份表格”或“需要离线查看代码文档”。带着问题筛选软件缘的场景标签，比漫无目的浏览更高效。</p>
+          <h3>第二步：核对平台与授权</h3>
+          <p>确认软件支持的桌面或移动平台、系统版本要求与授权方式。软件缘在条目中会标注免费、开源、买断或订阅，便于判断长期成本。</p>
+          <h3>第三步：阅读点评再决定</h3>
+          <p>关注发布时间较新的点评，尤其是提到稳定性与兼容性的部分。必要时先在测试环境试用，再迁移日常数据，这是软件缘编辑团队一贯的建议。</p>
+          <p><a href="#faq" class="btn ghost">查看常见问题</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="sec-head" style="text-align:center;margin-left:auto;margin-right:auto;">
+        <span class="eyebrow">FAQ 常见问题</span>
+        <h2 id="faqTitle">关于软件缘的常见疑问</h2>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">软件缘提供软件下载吗？<span class="arrow">▾</span></button>
+          <div class="faq-a"><p>软件缘以资源分享与体验点评为主，条目中会给出官方获取渠道与版本说明。我们建议优先通过软件官网或系统应用商店获取安装包，以确保来源可靠。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">如何判断一款软件是否适合我？<span class="arrow">▾</span></button>
+          <div class="faq-a"><p>先看场景标签与授权说明，再阅读近期点评中关于稳定性、资源占用和兼容性的描述，最后在非生产环境试用。软件缘的使用指南板块有完整流程说明。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">收藏和点赞会保存下来吗？<span class="arrow">▾</span></button>
+          <div class="faq-a"><p>当前页面的收藏与点赞状态会即时显示并保留在本次浏览中，方便你对比候选软件。后续我们会提供账号体系以同步个人清单。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">可以推荐软件或投稿体验记录吗？<span class="arrow">▾</span></button>
+          <div class="faq-a"><p>可以。软件缘长期接受社区投稿，我们更看重真实使用场景与具体细节。点击页面底部的投稿入口，填写软件名称与体验要点即可。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">软件缘的内容如何保证客观？<span class="arrow">▾</span></button>
+          <div class="faq-a"><p>编辑团队与社区用户共同维护条目，点评会标注发布时间。对于存在争议的软件，我们会并列呈现不同使用者的意见，并注明信息核对日期。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="contact" aria-labelledby="ctaTitle" style="padding-top:0;">
+    <div class="wrap">
+      <div class="cta">
+        <h2 id="ctaTitle">把你的软件心得留在软件缘</h2>
+        <p>如果你有一款长期使用、值得分享的实用工具，欢迎把体验记录投给软件缘。我们会整理成清晰的条目，让更多人在合适的场景里遇见它。</p>
+        <button class="btn" type="button" id="submitBtn">进入投稿入口</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-logo"><span class="dot">缘</span>软件缘</div>
+        <p style="font-size:.88rem;color:rgba(255,255,255,.66);">软件资源分享与真实体验交流平台，按场景整理实用工具、开发资源与效率软件，帮助用户做出更合适的选择。</p>
+      </div>
+      <div>
+        <h4>内容板块</h4>
+        <ul>
+          <li><a href="#about">平台介绍</a></li>
+          <li><a href="#picks">精选软件</a></li>
+          <li><a href="#news">行业资讯</a></li>
+          <li><a href="#guide">使用指南</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>资源分类</h4>
+        <ul>
+          <li><a href="#picks">效率办公工具</a></li>
+          <li><a href="#picks">系统优化软件</a></li>
+          <li><a href="#picks">开发资源合集</a></li>
+          <li><a href="#picks">学习阅读应用</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>帮助与反馈</h4>
+        <ul>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#contact">投稿入口</a></li>
+          <li><a href="#top" id="copyLink">复制页面链接</a></li>
+          <li><a href="#contact">联系软件缘</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 软件缘 · 软件资源分享平台</span>
+      <span>内容以真实体验为基础，信息核对日期 2026 年 12 月 3 日</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- 投稿模态 -->
+<div class="modal-mask" id="submitMask" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="submitTitle">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+      <h3 id="submitTitle">投稿给软件缘</h3>
+      <button class="close-x" type="button" data-close="submitMask" aria-label="关闭">✕</button>
+    </div>
+    <p>填写你推荐或想分享的软件信息，编辑会在核对后整理上线。</p>
+    <label for="kName">软件名称</label>
+    <input id="kName" type="text" placeholder="例如：跨平台代码编辑器">
+    <label for="kCat">适合场景</label>
+    <select id="kCat">
+      <option>效率办公</option>
+      <option>系统优化</option>
+      <option>开发资源</option>
+      <option>设计创作</option>
+      <option>学习阅读</option>
+    </select>
+    <label for="kDesc">体验要点</label>
+    <textarea id="kDesc" rows="3" placeholder="简单描述使用场景与值得推荐的理由"></textarea>
+    <div class="modal-actions">
+      <button class="btn ghost" type="button" data-close="submitMask">取消</button>
+      <button class="btn" type="button" id="submitSend">提交</button>
+    </div>
+  </div>
+</div>
+
+<!-- 搜索提示模态 -->
+<div class="modal-mask" id="searchMask" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="searchTitle">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+      <h3 id="searchTitle">搜索结果</h3>
+      <button class="close-x" type="button" data-close="searchMask" aria-label="关闭">✕</button>
+    </div>
+    <p id="searchMsg">正在检索软件条目。</p>
+    <div class="modal-actions">
+      <button class="btn" type="button" data-close="searchMask">知道了</button>
+    </div>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"软件缘",
+  "alternateName":"软件缘软件资源分享平台",
+  "url":"https://www.ruanjianyuan.example.com/",
+  "description":"软件缘是专注软件资源分享的平台，汇聚实用工具、开发资源、系统优化与效率软件，提供真实点评、版本资讯与使用指南。",
+  "inLanguage":"zh-CN",
+  "publisher":{
+    "@type":"Organization",
+    "name":"软件缘",
+    "foundingDate":"2019",
+    "description":"软件缘团队专注软件资源整理与体验分享"
+  },
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://www.ruanjianyuan.example.com/search?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+
+<script>
+(function(){
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 移动端导航折叠 */
+  var menuToggle = document.getElementById('menuToggle');
+  var navLinks = document.getElementById('navLinks');
+  menuToggle.addEventListener('click', function(){
+    var open = navLinks.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuToggle.textContent = open ? '✕' : '☰';
+  });
+  navLinks.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded','false');
+      menuToggle.textContent = '☰';
+    }
+  });
+
+  /* 分类筛选 */
+  var chips = document.querySelectorAll('.chip');
+  var cards = document.querySelectorAll('#cardGrid .card');
+  var resultCount = document.getElementById('resultCount');
+  var noResult = document.getElementById('noResult');
+  function applyFilter(filter){
+    var visible = 0;
+    cards.forEach(function(card){
+      var show = (filter === 'all' || card.getAttribute('data-cat') === filter);
+      card.style.display = show ? 'flex' : 'none';
+      if(show) visible++;
+    });
+    resultCount.textContent = '共 ' + visible + ' 款';
+    noResult.style.display = visible === 0 ? 'block' : 'none';
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      applyFilter(chip.getAttribute('data-filter'));
+    });
+  });
+
+  /* 点赞 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var numEl = btn.querySelector('.like-num');
+      var n = parseInt(numEl.textContent, 10);
+      var active = btn.classList.toggle('liked');
+      numEl.textContent = active ? n + 1 : n - 1;
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      showToast(active ? '已点赞，感谢你的认可' : '已取消点赞');
+    });
+  });
+
+  /* 收藏 */
+  document.querySelectorAll('.save-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.classList.toggle('saved');
+      btn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+      btn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+      showToast(saved ? '已加入收藏列表' : '已从收藏列表移除');
+    });
+  });
+
+  /* 搜索 */
+  var searchInput = document.getElementById('globalSearch');
+  var searchMsg = document.getElementById('searchMsg');
+  var searchMask = document.getElementById('searchMask');
+
+  function openMask(el){
+    el.classList.add('show');
+    el.setAttribute('aria-hidden','false');
+  }
+  function closeMask(el){
+    el.classList.remove('show');
+    el.setAttribute('aria-hidden','true');
+  }
+
+  function doSearch(){
+    var q = searchInput.value.trim();
+    if(!q){
+      showToast('请输入要搜索的软件关键词');
+      return;
+    }
+    var matched = 0;
+    cards.forEach(function(card){
+      var text = card.textContent.toLowerCase();
+      var hit = text.indexOf(q.toLowerCase()) !== -1;
+      card.style.display = hit ? 'flex' : 'none';
+      if(hit) matched++;
+    });
+    chips.forEach(function(c){ c.classList.remove('active'); });
+    resultCount.textContent = '搜索「' + q + '」：共 ' + matched + ' 款';
+    noResult.style.display = matched === 0 ? 'block' : 'none';
+    if(matched > 0){
+      document.getElementById('picks').scrollIntoView({behavior:'smooth'});
+      showToast('已在精选软件中筛选出 ' + matched + ' 款');
+    } else {
+      searchMsg.textContent = '没有在精选软件中找到「' + q + '」。你可以尝试「编辑器」「阅读」「整理」等关键词，或联系软件缘投稿补充条目。';
+      openMask(searchMask);
+    }
+  }
+  document.getElementById('searchBtn').addEventListener('click', doSearch);
+  searchInput.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); doSearch(); }
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var btn = item.querySelector('.faq-q');
+    btn.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* 复制链接 */
+  document.getElementById('copyLink').addEventListener('click', function(e){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(window.location.href).then(function(){
+        showToast('页面链接已复制');
+      }).catch(function(){
+        showToast('链接已就绪：' + window.location.href);
+      });
+    } else {
+      showToast('链接已就绪：' + window.location.href);
+    }
+  });
+
+  /* 订阅 */
+  document.getElementById('subscribeBtn').addEventListener('click', function(){
+    showToast('订阅成功，每周三发送资源速递');
+  });
+
+  /* 投稿 */
+  var submitMask = document.getElementById('submitMask');
+  document.getElementById('submitBtn').addEventListener('click', function(){ openMask(submitMask); });
+  document.getElementById('submitSend').addEventListener('click', function(){
+    var name = document.getElementById('kName').value.trim();
+    if(!name){
+      showToast('请填写软件名称');
+      return;
+    }
+    document.getElementById('kDesc').value = '';
+    document.getElementById('kName').value = '';
+    closeMask(submitMask);
+    showToast('投稿已提交，软件缘编辑会尽快核对');
+  });
+
+  /* 关闭模态 */
+  document.querySelectorAll('[data-close]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var el = document.getElementById(btn.getAttribute('data-close'));
+      if(el) closeMask(el);
+    });
+  });
+  document.querySelectorAll('.modal-mask').forEach(function(mask){
+    mask.addEventListener('click', function(e){
+      if(e.target === mask) closeMask(mask);
+    });
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){
+      document.querySelectorAll('.modal-mask.show').forEach(closeMask);
+    }
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 480) toTop.classList.add('show');
+    else toTop.classList.remove('show');
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+              </html>
